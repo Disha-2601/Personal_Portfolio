@@ -16,6 +16,10 @@ export const About = () => {
       data-testid="about-section"
       className="relative px-6 sm:px-10 pt-24 pb-20 overflow-hidden"
     >
+      <div className="glow" style={{ width: 520, height: 520, background: "rgba(255,77,141,0.10)", top: "-10%", left: "-160px" }} />
+      <div className="glow" style={{ width: 420, height: 420, background: "rgba(180,80,255,0.06)", top: "50%", right: "-140px" }} />
+      <div className="glow" style={{ width: 480, height: 480, background: "rgba(255,77,141,0.08)", bottom: "-80px", left: "30%" }} />
+
       <div className="relative max-w-[1320px] mx-auto z-10">
         {/* Section header — single line */}
         <div className="section-tag mb-6">

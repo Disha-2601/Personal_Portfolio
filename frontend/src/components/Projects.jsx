@@ -9,6 +9,9 @@ export const Projects = () => {
       data-testid="projects-section"
       className="relative px-6 sm:px-10 py-28 overflow-hidden"
     >
+      <div className="glow" style={{ width: 500, height: 500, background: "rgba(255,77,141,0.10)", top: "5%", right: "-180px" }} />
+      <div className="glow" style={{ width: 420, height: 420, background: "rgba(180,80,255,0.06)", bottom: "10%", left: "-160px" }} />
+
       <div className="relative max-w-[1320px] mx-auto z-10">
         <div className="section-tag mb-6">
           <span className="eyebrow">Featured Projects</span>
