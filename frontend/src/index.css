@@ -349,3 +349,27 @@ body {
 .pill:active {
     transform: scale(0.96);
 }
+
+/* Ken Burns slow zoom/pan for active slide */
+@keyframes kenburns {
+    0% { transform: scale(1.02) translate(0, 0); }
+    50% { transform: scale(1.08) translate(-1.2%, -0.8%); }
+    100% { transform: scale(1.02) translate(0, 0); }
+}
+
+.kenburns-on {
+    animation: kenburns 9s ease-in-out infinite;
+}
+
+/* Auto-advance progress bar */
+@keyframes autoProgress {
+    from { width: 0%; }
+    to { width: 100%; }
+}
+
+.auto-progress {
+    animation-name: autoProgress;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+    width: 0%;
+}

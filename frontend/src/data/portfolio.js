@@ -73,8 +73,33 @@ export const PROJECTS = [
       "An AI-powered mock interview platform that conducts intelligent voice-driven interview sessions, evaluates responses in real time, and produces a detailed analytics dashboard with feedback to improve candidate performance.",
     stack: ["React", "Node.js", "MongoDB", "Firebase", "OpenRouter AI"],
     tags: ["AI", "Interview Preparation", "Full Stack", "Product Development"],
-    video: "https://customer-assets.emergentagent.com/job_ml-solutions-hub-1/artifacts/8w77try6_HireIq%20Video.mp4",
-    poster: "https://customer-assets.emergentagent.com/job_168056df-f2c8-49bb-8c42-dbfac2a4d680/artifacts/65udyug4_Screenshot%202026-06-12%20at%2012.02.19%E2%80%AFAM.png",
+    images: [
+      {
+        src: "https://customer-assets.emergentagent.com/job_ml-solutions-hub-1/artifacts/ewnl5n2t_Screenshot%202026-05-16%20at%208.53.44%E2%80%AFPM.png",
+        caption: "Landing — Ace your next interview with AI Intelligence",
+        // crop top browser chrome (~9% top), keep mostly hero/preview content
+        cropTop: 9,
+        focus: "center top",
+      },
+      {
+        src: "https://customer-assets.emergentagent.com/job_ml-solutions-hub-1/artifacts/tyitokm4_Screenshot%202026-05-16%20at%208.57.20%E2%80%AFPM.png",
+        caption: "Multiple Interview Modes — HR, Technical, Confidence, Credits",
+        cropTop: 0,
+        focus: "center center",
+      },
+      {
+        src: "https://customer-assets.emergentagent.com/job_ml-solutions-hub-1/artifacts/gvq7mv8t_Screenshot%202026-05-17%20at%201.08.47%E2%80%AFPM.png",
+        caption: "Interview Setup — Role, experience, resume-aware questions",
+        cropTop: 9,
+        focus: "center top",
+      },
+      {
+        src: "https://customer-assets.emergentagent.com/job_ml-solutions-hub-1/artifacts/ymjqidpj_Screenshot%202026-05-16%20at%209.05.47%E2%80%AFPM.png",
+        caption: "Live Interview Session — AI Speaking with adaptive timer",
+        cropTop: 0,
+        focus: "center center",
+      },
+    ],
     link: "#",
   },
 ];
