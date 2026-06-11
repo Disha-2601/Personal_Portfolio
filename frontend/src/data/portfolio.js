@@ -50,7 +50,7 @@ export const SKILL_GROUPS = [
   },
   {
     title: "Tools",
-    items: ["Git & GitHub", "VS Code", "Postman", "Figma", "Jupyter Notebook"],
+    items: ["Git & GitHub", "VS Code"],
   },
   {
     title: "Core Strengths",
@@ -75,9 +75,14 @@ export const PROJECTS = [
     tags: ["AI", "Interview Preparation", "Full Stack", "Product Development"],
     images: [
       {
+        src: "https://customer-assets.emergentagent.com/job_ml-solutions-hub-1/artifacts/d6lwfbwo_Screenshot%202026-05-14%20at%208.52.04%E2%80%AFPM.png",
+        caption: "Dark Mode Landing — same hero in elegant night theme",
+        cropTop: 0,
+        focus: "center top",
+      },
+      {
         src: "https://customer-assets.emergentagent.com/job_ml-solutions-hub-1/artifacts/ewnl5n2t_Screenshot%202026-05-16%20at%208.53.44%E2%80%AFPM.png",
         caption: "Landing — Ace your next interview with AI Intelligence",
-        // crop top browser chrome (~9% top), keep mostly hero/preview content
         cropTop: 9,
         focus: "center top",
       },
@@ -99,7 +104,19 @@ export const PROJECTS = [
         cropTop: 0,
         focus: "center center",
       },
+      {
+        src: "https://customer-assets.emergentagent.com/job_ml-solutions-hub-1/artifacts/at5i93j0_Screenshot%202026-05-14%20at%209.07.47%E2%80%AFPM.png",
+        caption: "Analytics Dashboard — Performance trend, skill scores, AI feedback",
+        cropTop: 18,
+        focus: "center top",
+      },
+      {
+        src: "https://customer-assets.emergentagent.com/job_ml-solutions-hub-1/artifacts/q1ra0kd8_Screenshot%202026-05-14%20at%209.15.10%E2%80%AFPM.png",
+        caption: "Practice Archive — Track attempts, scores and detailed reports",
+        cropTop: 0,
+        focus: "center top",
+      },
     ],
-    link: "#",
+    link: "https://hireiq-arqm.onrender.com/",
   },
 ];

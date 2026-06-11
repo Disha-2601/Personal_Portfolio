@@ -271,7 +271,13 @@ const ProjectCard = ({ project, idx }) => {
           >
             <Github size={16} /> View on GitHub
           </a>
-          <a href={project.link} className="btn-solid" data-testid={`project-live-${idx}`}>
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-solid"
+            data-testid={`project-live-${idx}`}
+          >
             Live Demo <ArrowUpRight size={16} />
           </a>
         </div>
