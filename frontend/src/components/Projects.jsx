@@ -10,16 +10,18 @@ export const Projects = () => {
       className="relative px-6 sm:px-10 py-28"
     >
       <div className="max-w-[1320px] mx-auto">
-        <div className="section-tag mb-8">
+        <div className="section-tag mb-6">
           <span className="eyebrow">Featured Projects</span>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-8 items-end">
-          <h2 className="lg:col-span-7 font-display text-5xl sm:text-7xl uppercase leading-[0.95]" data-testid="projects-headline">
-            My <br />
-            <span className="text-[color:var(--accent)]">Work</span>
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-16">
+          <h2
+            className="font-display text-5xl sm:text-6xl lg:text-7xl uppercase leading-none whitespace-nowrap"
+            data-testid="projects-headline"
+          >
+            My <span className="text-[color:var(--accent)]">Work</span>
           </h2>
-          <p className="lg:col-span-5 text-[color:var(--ink-dim)] text-base leading-relaxed max-w-[440px]">
+          <p className="text-[color:var(--ink-dim)] text-base leading-relaxed max-w-[440px]">
             A collection of projects demonstrating AI innovation, software development, and
             problem-solving skills.
           </p>
