@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, Github, Linkedin, Mail, Quote, Code2 } from "lucide-react";
+import { ArrowRight, Quote, Code2 } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { Magnetic } from "@/components/Interactive";
 
@@ -40,7 +40,7 @@ export const Hero = () => {
     <section
       id="home"
       data-testid="hero-section"
-      className="relative pt-32 pb-24 px-6 sm:px-10 overflow-hidden"
+      className="relative pt-32 pb-20 px-6 sm:px-10 overflow-hidden"
     >
       <div aria-hidden className="grid-bg" />
       <div className="glow" style={{ width: 520, height: 520, background: "rgba(255,77,141,0.16)", top: -160, right: -140 }} />
@@ -94,7 +94,7 @@ export const Hero = () => {
               {PROFILE.heroLine}
             </p>
 
-            <div className="reveal reveal-d4 mt-9 flex flex-wrap items-center gap-4">
+            <div className="reveal reveal-d4 mt-10 flex flex-wrap items-center gap-4">
               <Magnetic strength={0.3}>
                 <button
                   data-testid="hero-cta-work"
@@ -116,37 +116,6 @@ export const Hero = () => {
               <span className="hidden sm:inline font-mono text-xs text-[color:var(--ink-mute)] ml-3 tracking-wider">
                 // student &nbsp;//&nbsp; builder &nbsp;//&nbsp; problem-solver
               </span>
-            </div>
-
-            <div className="reveal reveal-d5 mt-12 flex flex-col gap-3 text-sm">
-              <a
-                data-testid="hero-email"
-                href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-3 text-[color:var(--ink-dim)] hover:text-[color:var(--ink)] transition-colors w-fit"
-              >
-                <Mail size={16} className="text-[color:var(--accent)] shrink-0" />
-                <span className="link-underline">{PROFILE.email}</span>
-              </a>
-              <a
-                data-testid="hero-github"
-                href={PROFILE.github}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-3 text-[color:var(--ink-dim)] hover:text-[color:var(--ink)] transition-colors w-fit"
-              >
-                <Github size={16} className="text-[color:var(--accent)] shrink-0" />
-                <span className="link-underline">github.com/Disha-2601</span>
-              </a>
-              <a
-                data-testid="hero-linkedin"
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-3 text-[color:var(--ink-dim)] hover:text-[color:var(--ink)] transition-colors w-fit"
-              >
-                <Linkedin size={16} className="text-[color:var(--accent)] shrink-0" />
-                <span className="link-underline">/disha-gupta26</span>
-              </a>
             </div>
           </div>
 
@@ -174,7 +143,7 @@ export const Hero = () => {
         </div>
 
         {/* marquee */}
-        <div className="reveal reveal-d5 mt-20 border-t border-b border-white/5 py-5 overflow-hidden">
+        <div className="reveal reveal-d5 mt-16 border-t border-b border-white/5 py-5 overflow-hidden">
           <div className="marquee-track">
             {[...Array(2)].flatMap((_, i) =>
               [
