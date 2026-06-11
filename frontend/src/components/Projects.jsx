@@ -7,9 +7,21 @@ export const Projects = () => {
     <section
       id="work"
       data-testid="projects-section"
-      className="relative px-6 sm:px-10 py-28"
+      className="relative px-6 sm:px-10 py-28 overflow-hidden"
     >
-      <div className="max-w-[1320px] mx-auto">
+      <div aria-hidden className="grid-bg" />
+      <div
+        className="glow"
+        style={{
+          width: 440,
+          height: 440,
+          background: "rgba(255,77,141,0.10)",
+          top: "10%",
+          right: "-160px",
+        }}
+      />
+
+      <div className="relative max-w-[1320px] mx-auto z-10">
         <div className="section-tag mb-6">
           <span className="eyebrow">Featured Projects</span>
         </div>

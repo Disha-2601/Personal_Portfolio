@@ -36,6 +36,7 @@ export const Contact = () => {
       className="relative px-6 sm:px-10 py-32 overflow-hidden"
     >
       <Toaster theme="dark" position="bottom-right" />
+      <div aria-hidden className="grid-bg" />
       <div className="glow" style={{ width: 500, height: 500, background: "rgba(255,77,141,0.15)", bottom: -200, right: -100 }} />
 
       <div className="relative max-w-[1320px] mx-auto z-10">
