@@ -104,18 +104,6 @@ export const PROJECTS = [
         cropTop: 0,
         focus: "center center",
       },
-      {
-        src: "https://customer-assets.emergentagent.com/job_ml-solutions-hub-1/artifacts/at5i93j0_Screenshot%202026-05-14%20at%209.07.47%E2%80%AFPM.png",
-        caption: "Analytics Dashboard — Performance trend, skill scores, AI feedback",
-        cropTop: 18,
-        focus: "center top",
-      },
-      {
-        src: "https://customer-assets.emergentagent.com/job_ml-solutions-hub-1/artifacts/q1ra0kd8_Screenshot%202026-05-14%20at%209.15.10%E2%80%AFPM.png",
-        caption: "Practice Archive — Track attempts, scores and detailed reports",
-        cropTop: 0,
-        focus: "center top",
-      },
     ],
     link: "https://hireiq-arqm.onrender.com/",
   },

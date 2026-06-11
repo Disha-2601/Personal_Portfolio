@@ -1,4 +1,4 @@
-import { ArrowDownRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail, Quote, Code2 } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { Magnetic } from "@/components/Interactive";
 
@@ -12,92 +12,146 @@ export const Hero = () => {
     <section
       id="home"
       data-testid="hero-section"
-      className="relative pt-36 pb-32 px-6 sm:px-10 overflow-hidden"
+      className="relative pt-32 pb-24 px-6 sm:px-10 overflow-hidden"
     >
-      <div className="glow" style={{ width: 480, height: 480, background: "rgba(255,77,141,0.18)", top: -120, right: -120 }} />
-      <div className="glow" style={{ width: 360, height: 360, background: "rgba(120,80,255,0.10)", bottom: -120, left: -80 }} />
+      {/* animated grid */}
+      <div aria-hidden className="grid-bg" />
+      {/* glow blobs */}
+      <div className="glow" style={{ width: 520, height: 520, background: "rgba(255,77,141,0.16)", top: -160, right: -140 }} />
+      <div className="glow" style={{ width: 360, height: 360, background: "rgba(180,80,255,0.07)", bottom: -120, left: -80 }} />
+
+      {/* decorative floating code glyphs */}
+      <div aria-hidden className="absolute inset-0 pointer-events-none z-[1] overflow-hidden">
+        <span className="floating-glyph" style={{ top: "30%", left: "8%", fontSize: "8rem", animationDelay: "0s" }}>{"{ }"}</span>
+        <span className="floating-glyph" style={{ top: "55%", left: "44%", fontSize: "9rem", animationDelay: "-3s" }}>&lt;/&gt;</span>
+        <span className="floating-glyph" style={{ top: "20%", right: "32%", fontSize: "5rem", animationDelay: "-5s" }}>;</span>
+        <span className="floating-glyph" style={{ bottom: "10%", left: "22%", fontSize: "6rem", animationDelay: "-7s" }}>( )</span>
+      </div>
 
       <div className="relative max-w-[1320px] mx-auto z-10">
-        <div className="grid lg:grid-cols-12 gap-12 items-end">
+        <div className="grid lg:grid-cols-12 gap-12 items-center">
+          {/* LEFT */}
           <div className="lg:col-span-8">
-            <div className="reveal section-tag mb-8">
-              <span className="eyebrow">Portfolio · 2026</span>
+            {/* code line */}
+            <div
+              className="reveal font-mono text-sm sm:text-base mb-8 sm:mb-10"
+              data-testid="hero-code-line"
+            >
+              <span className="text-[color:var(--accent)]">const</span>{" "}
+              <span className="text-[color:var(--ink)]">student</span>{" "}
+              <span className="text-[color:var(--ink-mute)]">=</span>{" "}
+              <span className="text-[color:var(--ink)]">&quot;{PROFILE.name}&quot;</span>
+              <span className="text-[color:var(--ink-mute)]">;</span>
             </div>
 
             <h1
               data-testid="hero-headline"
-              className="reveal reveal-d1 font-display text-[clamp(3rem,9vw,9rem)] leading-[0.92] uppercase"
+              className="reveal reveal-d1 font-display text-[clamp(2.6rem,7.5vw,7.2rem)] leading-[0.95] uppercase tracking-tight"
             >
-              Disha
-              <br />
-              <span className="text-[color:var(--accent)]">Gupta</span>
-              <span className="caret" />
+              AI / ML Student
             </h1>
+
+            <h2
+              data-testid="hero-subheadline"
+              className="reveal reveal-d2 mt-2 font-display text-[clamp(2.2rem,6vw,5.5rem)] leading-[1] tracking-tight"
+              style={{ color: "rgba(245,243,239,0.45)" }}
+            >
+              Building <span className="text-[color:var(--ink)]">intelligent solutions</span>.
+              <span className="caret" />
+            </h2>
 
             <p
               data-testid="hero-tagline"
-              className="reveal reveal-d2 mt-8 max-w-[640px] text-base sm:text-lg text-[color:var(--ink-dim)] leading-relaxed"
+              className="reveal reveal-d3 mt-10 max-w-[620px] text-base sm:text-lg text-[color:var(--ink-dim)] leading-relaxed"
             >
               {PROFILE.heroLine}
             </p>
 
-            <div className="reveal reveal-d3 mt-10 flex flex-wrap items-center gap-4">
+            <div className="reveal reveal-d4 mt-10 flex flex-wrap items-center gap-4">
               <Magnetic strength={0.3}>
                 <button
                   data-testid="hero-cta-work"
                   onClick={() => scrollTo("work")}
                   className="btn-solid"
                 >
-                  See selected work <ArrowDownRight size={18} />
+                  View Projects <ArrowRight size={18} />
                 </button>
               </Magnetic>
               <Magnetic strength={0.25}>
                 <button
                   data-testid="hero-cta-contact"
                   onClick={() => scrollTo("contact")}
-                  className="btn-ghost"
+                  className="btn-ghost-outline"
                 >
-                  Get in touch
+                  Get in Touch
                 </button>
               </Magnetic>
+              <span className="hidden sm:inline font-mono text-xs text-[color:var(--ink-mute)] ml-3 tracking-wider">
+                // student &nbsp;//&nbsp; builder &nbsp;//&nbsp; problem-solver
+              </span>
+            </div>
+
+            {/* socials inline */}
+            <div className="reveal reveal-d5 mt-12 flex flex-wrap items-center gap-6 text-sm">
+              <a
+                data-testid="hero-email"
+                href={`mailto:${PROFILE.email}`}
+                className="flex items-center gap-2 text-[color:var(--ink-dim)] hover:text-[color:var(--ink)] transition-colors link-underline"
+              >
+                <Mail size={15} className="text-[color:var(--accent)]" /> {PROFILE.email}
+              </a>
+              <a
+                data-testid="hero-github"
+                href={PROFILE.github}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 text-[color:var(--ink-dim)] hover:text-[color:var(--ink)] transition-colors link-underline"
+              >
+                <Github size={15} className="text-[color:var(--accent)]" /> github.com/Disha-2601
+              </a>
+              <a
+                data-testid="hero-linkedin"
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 text-[color:var(--ink-dim)] hover:text-[color:var(--ink)] transition-colors link-underline"
+              >
+                <Linkedin size={15} className="text-[color:var(--accent)]" /> /disha-gupta26
+              </a>
             </div>
           </div>
 
-          <div className="lg:col-span-4 reveal reveal-d4">
-            <div className="flex lg:flex-col items-start lg:items-end gap-6">
-              <div className="flex flex-col gap-3 text-sm">
-                <a
-                  data-testid="hero-email"
-                  href={`mailto:${PROFILE.email}`}
-                  className="group flex items-center gap-3 text-[color:var(--ink-dim)] hover:text-[color:var(--ink)] transition-colors"
-                >
-                  <Mail size={16} className="text-[color:var(--accent)]" /> {PROFILE.email}
-                </a>
-                <a
-                  data-testid="hero-github"
-                  href={PROFILE.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-center gap-3 text-[color:var(--ink-dim)] hover:text-[color:var(--ink)] transition-colors"
-                >
-                  <Github size={16} className="text-[color:var(--accent)]" /> github.com/Disha-2601
-                </a>
-                <a
-                  data-testid="hero-linkedin"
-                  href={PROFILE.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-center gap-3 text-[color:var(--ink-dim)] hover:text-[color:var(--ink)] transition-colors"
-                >
-                  <Linkedin size={16} className="text-[color:var(--accent)]" /> in/disha-gupta26
-                </a>
+          {/* RIGHT - sticky note quote */}
+          <div className="lg:col-span-4 reveal reveal-d3 flex justify-center lg:justify-end">
+            <div className="relative">
+              <div className="sticky-note rotate-[3deg] hover:rotate-[1deg] transition-transform duration-300">
+                <Quote size={22} className="text-[#0a0a0c] mb-3" />
+                <p className="font-display text-3xl leading-tight uppercase text-[#0a0a0c]">
+                  Curiosity in.
+                </p>
+                <p className="font-display text-3xl leading-tight uppercase text-[#0a0a0c]">
+                  Products out.
+                </p>
+                <div className="mt-6 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-[#0a0a0c]/70">
+                  <span className="w-6 h-px bg-[#0a0a0c]/70" /> Coding Mantra
+                </div>
+                {/* corner dots */}
+                <div className="absolute -right-9 top-10 flex flex-col gap-2.5">
+                  <span className="w-3 h-3 rounded-full bg-[color:var(--accent)]" />
+                  <span className="w-3 h-3 rounded-full bg-white/20" />
+                  <span className="w-3 h-3 rounded-full bg-white/10" />
+                </div>
+              </div>
+              {/* small code badge */}
+              <div className="absolute -left-6 -top-6 w-12 h-12 rounded-xl bg-[color:var(--bg-card)] border border-white/10 flex items-center justify-center rotate-[-12deg] shadow-xl">
+                <Code2 size={20} className="text-[color:var(--accent)]" />
               </div>
             </div>
           </div>
         </div>
 
         {/* marquee strip */}
-        <div className="reveal reveal-d5 mt-24 border-t border-b border-white/5 py-5 overflow-hidden">
+        <div className="reveal reveal-d5 mt-20 border-t border-b border-white/5 py-5 overflow-hidden">
           <div className="marquee-track">
             {[...Array(2)].flatMap((_, i) =>
               [
