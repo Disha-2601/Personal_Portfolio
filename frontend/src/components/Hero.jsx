@@ -143,7 +143,7 @@ export const Hero = () => {
         </div>
 
         {/* marquee */}
-        <div className="reveal reveal-d5 mt-16 border-t border-b border-white/5 py-5 overflow-hidden">
+        <div className="reveal reveal-d5 mt-16 py-5 overflow-hidden">
           <div className="marquee-track">
             {[...Array(2)].flatMap((_, i) =>
               [
