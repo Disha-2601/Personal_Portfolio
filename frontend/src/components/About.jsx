@@ -57,7 +57,7 @@ export const About = () => {
                 src={PROFILE.photo}
                 alt={PROFILE.name}
                 className="absolute inset-0 w-full h-full object-cover"
-                style={{ objectPosition: "55% 30%", transform: "scale(1.05)" }}
+                style={{ objectPosition: "55% 38%", transform: "scale(1.35)", transformOrigin: "55% 38%" }}
               />
               <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0a0a0c]/90 via-[#0a0a0c]/40 to-transparent z-[2]" />
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a0a0c]/85 z-[2]" />
