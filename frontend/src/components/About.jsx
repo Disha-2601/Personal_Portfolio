@@ -51,7 +51,7 @@ export const About = () => {
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Photo card (smaller, compact) */}
           <div className="lg:col-span-4">
-            <div className="photo-card group sticky top-28" data-testid="about-photo">
+            <div className="photo-card group" data-testid="about-photo">
               <div className="absolute inset-x-0 top-0 z-10 px-5 pt-4">
                 <h3 className="font-display text-xl sm:text-2xl uppercase text-[color:var(--accent)] leading-none">
                   {PROFILE.name}
@@ -170,6 +170,18 @@ export const About = () => {
                   to Growth
                 </div>
               </div>
+              <div
+                className="card-soft px-5 py-3 flex items-center gap-3"
+                data-reveal
+                style={{ "--reveal-delay": "240ms" }}
+              >
+                <div className="font-display text-2xl text-[color:var(--accent)] leading-none">
+                  ∞
+                </div>
+                <div className="text-[11px] text-[color:var(--ink-dim)] font-mono uppercase tracking-wider leading-tight">
+                  Learning
+                </div>
+              </div>
               <a
                 href="#contact"
                 data-testid="about-resume-btn"
@@ -182,7 +194,7 @@ export const About = () => {
         </div>
 
         {/* Skills section */}
-        <div className="mt-28" id="skills">
+        <div className="mt-40 lg:mt-44" id="skills">
           <div className="section-tag mb-6">
             <span className="eyebrow">Technical Strengths</span>
           </div>
