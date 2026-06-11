@@ -36,8 +36,8 @@ export const Contact = () => {
       className="relative px-6 sm:px-10 py-32 overflow-hidden"
     >
       <Toaster theme="dark" position="bottom-right" />
-      <div className="glow" style={{ width: 480, height: 480, background: "rgba(255, 143, 184,0.12)", top: "-100px", left: "-120px" }} />
-      <div className="glow" style={{ width: 500, height: 500, background: "rgba(255, 143, 184,0.15)", bottom: -200, right: -100 }} />
+      <div className="glow" style={{ width: 480, height: 480, background: "rgba(94, 234, 212,0.12)", top: "-100px", left: "-120px" }} />
+      <div className="glow" style={{ width: 500, height: 500, background: "rgba(94, 234, 212,0.15)", bottom: -200, right: -100 }} />
 
       <div className="relative max-w-[1320px] mx-auto z-10">
         <div className="section-tag mb-8">

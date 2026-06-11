@@ -46,7 +46,7 @@ export const SpotlightCursor = () => {
       className="fixed top-0 left-0 w-[400px] h-[400px] rounded-full pointer-events-none z-[2] hidden md:block"
       style={{
         background:
-          "radial-gradient(circle, rgba(255, 143, 184,0.10) 0%, rgba(255, 143, 184,0.04) 30%, transparent 65%)",
+          "radial-gradient(circle, rgba(94, 234, 212,0.10) 0%, rgba(94, 234, 212,0.04) 30%, transparent 65%)",
         mixBlendMode: "screen",
         transition: "transform 90ms ease-out",
       }}

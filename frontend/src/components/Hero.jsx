@@ -43,8 +43,8 @@ export const Hero = () => {
       className="relative pt-32 pb-20 px-6 sm:px-10 overflow-hidden"
     >
       <div aria-hidden className="grid-bg" />
-      <div className="glow" style={{ width: 520, height: 520, background: "rgba(255, 143, 184,0.16)", top: -160, right: -140 }} />
-      <div className="glow" style={{ width: 360, height: 360, background: "rgba(180,80,255,0.07)", bottom: -120, left: -80 }} />
+      <div className="glow" style={{ width: 520, height: 520, background: "rgba(94, 234, 212,0.16)", top: -160, right: -140 }} />
+      <div className="glow" style={{ width: 360, height: 360, background: "rgba(56, 189, 248,0.07)", bottom: -120, left: -80 }} />
 
       {/* floating glyphs */}
       <div aria-hidden className="absolute inset-0 pointer-events-none z-[1] overflow-hidden">
