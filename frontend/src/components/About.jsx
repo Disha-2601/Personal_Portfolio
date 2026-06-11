@@ -1,5 +1,5 @@
-import { ArrowUpRight, FileText, Sparkles, Code2, Brain, Wrench } from "lucide-react";
-import { PROFILE, SKILL_GROUPS } from "@/data/portfolio";
+import { ArrowUpRight, FileText } from "lucide-react";
+import { PROFILE, ABOUT_PARAGRAPHS, SKILL_GROUPS } from "@/data/portfolio";
 import { Counter } from "@/components/Interactive";
 
 const INTERESTS = [
@@ -36,10 +36,9 @@ export const About = () => {
         </div>
 
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Photo card — compact */}
+          {/* Photo card */}
           <div className="lg:col-span-5">
             <div className="photo-card group" data-testid="about-photo">
-              {/* name on top */}
               <div className="absolute inset-x-0 top-0 z-10 px-6 pt-5">
                 <h3 className="font-display text-2xl sm:text-3xl uppercase text-[color:var(--accent)] leading-none">
                   {PROFILE.name}
@@ -49,7 +48,6 @@ export const About = () => {
                 </p>
               </div>
 
-              {/* image */}
               <img
                 src={PROFILE.photo}
                 alt={PROFILE.name}
@@ -69,7 +67,6 @@ export const About = () => {
                   <div className="font-mono text-[11px] text-[color:var(--accent)] truncate">
                     @disha-gupta26
                   </div>
-                  <div className="text-xs leading-tight">Final Year Student</div>
                   <div className="text-[10px] text-[color:var(--ink-mute)] font-mono">
                     From India
                   </div>
@@ -85,46 +82,24 @@ export const About = () => {
             </div>
           </div>
 
-          {/* Right side text — condensed */}
+          {/* Right side */}
           <div className="lg:col-span-7">
-            <h2
-              data-testid="about-headline"
-              className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.05] tracking-tight"
-            >
-              A student who{" "}
-              <span className="text-[color:var(--accent)]">cares about</span>{" "}
-              <span className="text-[color:var(--accent)]">the details</span>
-            </h2>
-
-            <div className="mt-6 pl-4 border-l-2 border-[color:var(--accent)]/70">
-              <p
-                data-testid="about-paragraph-0"
-                className="text-sm sm:text-base leading-relaxed text-[color:var(--ink-dim)]"
-              >
-                Final-year B.Tech CS student specializing in{" "}
-                <span className="text-[color:var(--accent)] font-medium">
-                  Artificial Intelligence &amp; Machine Learning
-                </span>
-                , passionate about building{" "}
-                <span className="text-[color:var(--accent)] font-medium">
-                  intuitive, intelligent
-                </span>{" "}
-                full-stack applications.
+            {/* Italic quote box */}
+            <div className="card-soft p-5 sm:p-6 italic" data-testid="about-quote">
+              <p className="text-sm sm:text-base leading-relaxed text-[color:var(--ink-dim)]">
+                &ldquo;Curiosity drives how I approach technology — from solving coding
+                problems to developing intuitive, useful software. I enjoy transforming
+                abstract ideas into tangible, usable solutions.&rdquo;
               </p>
             </div>
 
-            <div
-              className="mt-5 card-soft p-4 sm:p-5 italic"
-              data-testid="about-quote"
-            >
-              <p className="text-sm leading-relaxed text-[color:var(--ink-dim)]">
-                &ldquo;Curiosity drives how I approach technology — from solving coding
-                problems to developing{" "}
-                <span className="text-[color:var(--ink)] not-italic font-medium">
-                  intuitive, useful software
-                </span>
-                . I enjoy transforming abstract ideas into tangible solutions.&rdquo;
-              </p>
+            {/* About paragraphs (restored from earlier) */}
+            <div className="mt-6 space-y-4 text-[color:var(--ink-dim)] text-sm sm:text-base leading-relaxed">
+              {ABOUT_PARAGRAPHS.map((p, i) => (
+                <p key={i} data-testid={`about-paragraph-${i}`}>
+                  {p}
+                </p>
+              ))}
             </div>
 
             {/* Interests */}
@@ -191,13 +166,11 @@ export const About = () => {
           </div>
         </div>
 
-        {/* Skills section — independent */}
-        <div className="mt-28" id="skills">
-          <div className="flex items-center gap-4 mb-12">
-            <span className="font-mono text-sm text-[color:var(--accent)]">/stack</span>
-            <span className="flex-1 h-px bg-gradient-to-r from-[color:var(--accent)]/40 to-transparent" />
+        {/* Skills section — original simple layout */}
+        <div className="mt-32" id="skills">
+          <div className="section-tag mb-8">
+            <span className="eyebrow">Technical Strengths</span>
           </div>
-
           <div className="grid lg:grid-cols-12 gap-8 items-end">
             <h3
               className="lg:col-span-7 font-display text-5xl sm:text-6xl uppercase leading-[0.95]"
@@ -213,42 +186,33 @@ export const About = () => {
           </div>
 
           <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {SKILL_GROUPS.map((group, i) => {
-              const Icon =
-                i === 0 || i === 2 ? Code2 : i === 1 ? Brain : i === 3 ? Wrench : Sparkles;
-              return (
-                <div
-                  key={group.title}
-                  data-testid={`skill-group-${i}`}
-                  data-reveal
-                  style={{ "--reveal-delay": `${i * 80}ms` }}
-                  className="card-soft p-7 tilt-card"
-                >
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="flex items-center gap-3">
-                      <span className="w-9 h-9 rounded-lg bg-[color:var(--accent)]/10 border border-[color:var(--accent)]/30 flex items-center justify-center">
-                        <Icon size={16} className="text-[color:var(--accent)]" />
-                      </span>
-                      <h4 className="text-lg font-semibold">{group.title}</h4>
-                    </div>
-                    <span className="text-xs font-mono text-[color:var(--ink-mute)]">
-                      0{i + 1}
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {group.items.map((s) => (
-                      <span
-                        key={s}
-                        className="pill"
-                        data-testid={`skill-${s.replace(/\s+/g, "-").toLowerCase()}`}
-                      >
-                        {s}
-                      </span>
-                    ))}
-                  </div>
+            {SKILL_GROUPS.map((group, i) => (
+              <div
+                key={group.title}
+                data-testid={`skill-group-${i}`}
+                data-reveal
+                style={{ "--reveal-delay": `${i * 80}ms` }}
+                className="card-soft p-7 tilt-card"
+              >
+                <div className="flex items-center justify-between mb-5">
+                  <h4 className="text-lg font-semibold">{group.title}</h4>
+                  <span className="text-xs font-mono text-[color:var(--ink-mute)]">
+                    0{i + 1}
+                  </span>
                 </div>
-              );
-            })}
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((s) => (
+                    <span
+                      key={s}
+                      className="pill"
+                      data-testid={`skill-${s.replace(/\s+/g, "-").toLowerCase()}`}
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
