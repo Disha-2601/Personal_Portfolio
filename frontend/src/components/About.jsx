@@ -176,11 +176,9 @@ export const About = () => {
             {/* Stats + Resume row */}
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <div className="card-soft px-4 py-2.5 flex items-center gap-3" data-reveal>
-                <div className="font-display text-xl text-[color:var(--accent)]">
-                  <Counter to={3} suffix="+" />
-                </div>
+                <div className="font-display text-xl text-[color:var(--accent)]">24/7</div>
                 <div className="text-[11px] text-[color:var(--ink-dim)] font-mono uppercase tracking-wider">
-                  Years <br /> coding
+                  Curiosity
                 </div>
               </div>
               <div
@@ -189,10 +187,10 @@ export const About = () => {
                 style={{ "--reveal-delay": "120ms" }}
               >
                 <div className="font-display text-xl text-[color:var(--accent)]">
-                  <Counter to={10} suffix="+" />
+                  <Counter to={100} suffix="%" />
                 </div>
                 <div className="text-[11px] text-[color:var(--ink-dim)] font-mono uppercase tracking-wider">
-                  Projects <br /> shipped
+                  Commitment <br /> to Growth
                 </div>
               </div>
               <div
@@ -202,7 +200,7 @@ export const About = () => {
               >
                 <div className="font-display text-xl text-[color:var(--accent)]">∞</div>
                 <div className="text-[11px] text-[color:var(--ink-dim)] font-mono uppercase tracking-wider">
-                  Curiosity
+                  Learning
                 </div>
               </div>
               <a

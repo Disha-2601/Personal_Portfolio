@@ -118,31 +118,34 @@ export const Hero = () => {
               </span>
             </div>
 
-            <div className="reveal reveal-d5 mt-12 flex flex-wrap items-center gap-6 text-sm">
+            <div className="reveal reveal-d5 mt-12 flex flex-col gap-3 text-sm">
               <a
                 data-testid="hero-email"
                 href={`mailto:${PROFILE.email}`}
-                className="flex items-center gap-2 text-[color:var(--ink-dim)] hover:text-[color:var(--ink)] transition-colors link-underline"
+                className="inline-flex items-center gap-3 text-[color:var(--ink-dim)] hover:text-[color:var(--ink)] transition-colors w-fit"
               >
-                <Mail size={15} className="text-[color:var(--accent)]" /> {PROFILE.email}
+                <Mail size={16} className="text-[color:var(--accent)] shrink-0" />
+                <span className="link-underline">{PROFILE.email}</span>
               </a>
               <a
                 data-testid="hero-github"
                 href={PROFILE.github}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 text-[color:var(--ink-dim)] hover:text-[color:var(--ink)] transition-colors link-underline"
+                className="inline-flex items-center gap-3 text-[color:var(--ink-dim)] hover:text-[color:var(--ink)] transition-colors w-fit"
               >
-                <Github size={15} className="text-[color:var(--accent)]" /> github.com/Disha-2601
+                <Github size={16} className="text-[color:var(--accent)] shrink-0" />
+                <span className="link-underline">github.com/Disha-2601</span>
               </a>
               <a
                 data-testid="hero-linkedin"
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 text-[color:var(--ink-dim)] hover:text-[color:var(--ink)] transition-colors link-underline"
+                className="inline-flex items-center gap-3 text-[color:var(--ink-dim)] hover:text-[color:var(--ink)] transition-colors w-fit"
               >
-                <Linkedin size={15} className="text-[color:var(--accent)]" /> /disha-gupta26
+                <Linkedin size={16} className="text-[color:var(--accent)] shrink-0" />
+                <span className="link-underline">/disha-gupta26</span>
               </a>
             </div>
           </div>

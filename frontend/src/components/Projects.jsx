@@ -15,12 +15,9 @@ export const Projects = () => {
         </div>
 
         <div className="grid lg:grid-cols-12 gap-8 items-end">
-          <h2
-            className="lg:col-span-7 font-display text-5xl sm:text-7xl uppercase leading-[0.95]"
-            data-testid="projects-headline"
-          >
-            Featured <br />
-            <span className="text-[color:var(--accent)]">Projects</span>
+          <h2 className="lg:col-span-7 font-display text-5xl sm:text-7xl uppercase leading-[0.95]" data-testid="projects-headline">
+            My <br />
+            <span className="text-[color:var(--accent)]">Work</span>
           </h2>
           <p className="lg:col-span-5 text-[color:var(--ink-dim)] text-base leading-relaxed max-w-[440px]">
             A collection of projects demonstrating AI innovation, software development, and
