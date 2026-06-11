@@ -16,18 +16,6 @@ export const About = () => {
       data-testid="about-section"
       className="relative px-6 sm:px-10 pt-24 pb-20 overflow-hidden"
     >
-      <div aria-hidden className="grid-bg" />
-      <div
-        className="glow"
-        style={{
-          width: 420,
-          height: 420,
-          background: "rgba(255,77,141,0.10)",
-          top: "30%",
-          left: "-160px",
-        }}
-      />
-
       <div className="relative max-w-[1320px] mx-auto z-10">
         {/* Section header — single line */}
         <div className="section-tag mb-6">
