@@ -1,6 +1,7 @@
 import { ArrowUpRight, FileText } from "lucide-react";
 import { PROFILE, SKILL_GROUPS } from "@/data/portfolio";
 import { Counter } from "@/components/Interactive";
+import { SkillIcon } from "@/components/SkillIcon";
 
 const INTERESTS = [
   "AI & Machine Learning",
@@ -222,9 +223,10 @@ export const About = () => {
                   {group.items.map((s) => (
                     <span
                       key={s}
-                      className="pill"
+                      className="pill inline-flex items-center gap-2"
                       data-testid={`skill-${s.replace(/\s+/g, "-").toLowerCase()}`}
                     >
+                      <SkillIcon name={s} size={14} />
                       {s}
                     </span>
                   ))}
