@@ -71,8 +71,9 @@ export const PROJECTS = [
     title: "HireIQ – AI Interview Agent",
     description:
       "An AI-powered mock interview platform that conducts intelligent voice-driven interview sessions, evaluates responses in real time, and produces a detailed analytics dashboard with feedback to improve candidate performance.",
-    stack: ["React", "Node.js", "MongoDB", "Firebase", "OpenRouter AI"],
+    stack: ["React", "Node.js", "Express.js", "MongoDB", "Firebase", "OpenRouter AI"],
     tags: ["AI", "Interview Preparation", "Full Stack", "Product Development"],
+    github: "https://github.com/Disha-2601/MERN",
     images: [
       {
         src: "https://customer-assets.emergentagent.com/job_ml-solutions-hub-1/artifacts/d6lwfbwo_Screenshot%202026-05-14%20at%208.52.04%E2%80%AFPM.png",

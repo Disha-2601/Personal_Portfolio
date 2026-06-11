@@ -263,7 +263,7 @@ const ProjectCard = ({ project, idx }) => {
 
         <div className="mt-10 flex gap-3 flex-wrap">
           <a
-            href="https://github.com/Disha-2601"
+            href={project.github || "https://github.com/Disha-2601"}
             target="_blank"
             rel="noreferrer"
             data-testid={`project-github-${idx}`}

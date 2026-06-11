@@ -14,28 +14,37 @@ export const About = () => {
     <section
       id="about"
       data-testid="about-section"
-      className="relative px-6 sm:px-10 py-28 overflow-hidden"
+      className="relative px-6 sm:px-10 pt-20 pb-16 overflow-hidden"
     >
       <div aria-hidden className="grid-bg" />
-      <div className="glow" style={{ width: 420, height: 420, background: "rgba(255,77,141,0.10)", top: "30%", left: "-160px" }} />
+      <div
+        className="glow"
+        style={{
+          width: 420,
+          height: 420,
+          background: "rgba(255,77,141,0.10)",
+          top: "30%",
+          left: "-160px",
+        }}
+      />
 
       <div className="relative max-w-[1320px] mx-auto z-10">
         {/* tag header */}
-        <div className="flex items-center gap-4 mb-16">
+        <div className="flex items-center gap-4 mb-8">
           <span className="font-mono text-sm text-[color:var(--accent)]">/about</span>
           <span className="flex-1 h-px bg-gradient-to-r from-[color:var(--accent)]/40 to-transparent" />
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Photo card */}
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Photo card — compact */}
           <div className="lg:col-span-5">
             <div className="photo-card group" data-testid="about-photo">
               {/* name on top */}
-              <div className="absolute inset-x-0 top-0 z-10 px-7 pt-7">
-                <h3 className="font-display text-3xl sm:text-4xl uppercase text-[color:var(--accent)] leading-none">
+              <div className="absolute inset-x-0 top-0 z-10 px-6 pt-5">
+                <h3 className="font-display text-2xl sm:text-3xl uppercase text-[color:var(--accent)] leading-none">
                   {PROFILE.name}
                 </h3>
-                <p className="mt-1 font-mono text-sm text-[color:var(--ink-dim)] tracking-wider">
+                <p className="mt-1 font-mono text-xs text-[color:var(--ink-dim)] tracking-wider">
                   AI / ML Student
                 </p>
               </div>
@@ -47,26 +56,28 @@ export const About = () => {
                 className="absolute inset-0 w-full h-full object-cover"
                 style={{ objectPosition: "55% 30%", transform: "scale(1.05)" }}
               />
-              {/* top gradient for name readability */}
-              <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#0a0a0c]/85 via-[#0a0a0c]/40 to-transparent z-[2]" />
-              {/* gradient overlay */}
+              <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0a0a0c]/90 via-[#0a0a0c]/40 to-transparent z-[2]" />
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a0a0c]/85 z-[2]" />
-              <div className="absolute inset-0 ring-1 ring-inset ring-white/5 rounded-[28px] z-[3]" />
+              <div className="absolute inset-0 ring-1 ring-inset ring-white/5 rounded-[24px] z-[3]" />
 
               {/* bottom info chip */}
-              <div className="absolute left-5 right-5 bottom-5 z-10 flex items-center gap-3 p-3 rounded-2xl backdrop-blur-xl bg-black/55 border border-white/10">
-                <div className="w-10 h-10 rounded-full bg-[color:var(--accent)] flex items-center justify-center font-display text-base text-[#0a0a0c]">
+              <div className="absolute left-4 right-4 bottom-4 z-10 flex items-center gap-3 p-2.5 rounded-xl backdrop-blur-xl bg-black/55 border border-white/10">
+                <div className="w-9 h-9 rounded-full bg-[color:var(--accent)] flex items-center justify-center font-display text-sm text-[#0a0a0c]">
                   DG
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="font-mono text-xs text-[color:var(--accent)] truncate">@disha-gupta26</div>
-                  <div className="text-sm leading-tight">Final Year Student</div>
-                  <div className="text-[11px] text-[color:var(--ink-mute)] font-mono">From India</div>
+                  <div className="font-mono text-[11px] text-[color:var(--accent)] truncate">
+                    @disha-gupta26
+                  </div>
+                  <div className="text-xs leading-tight">Final Year Student</div>
+                  <div className="text-[10px] text-[color:var(--ink-mute)] font-mono">
+                    From India
+                  </div>
                 </div>
                 <a
                   href="#contact"
                   data-testid="about-connect-btn"
-                  className="px-3 py-2 rounded-lg border border-[color:var(--accent)]/60 text-[color:var(--accent)] text-xs font-medium hover:bg-[color:var(--accent)] hover:text-[#0a0a0c] transition whitespace-nowrap"
+                  className="px-3 py-1.5 rounded-lg border border-[color:var(--accent)]/60 text-[color:var(--accent)] text-[11px] font-medium hover:bg-[color:var(--accent)] hover:text-[#0a0a0c] transition whitespace-nowrap"
                 >
                   Let&apos;s Connect
                 </a>
@@ -74,110 +85,137 @@ export const About = () => {
             </div>
           </div>
 
-          {/* Right side text */}
+          {/* Right side text — condensed */}
           <div className="lg:col-span-7">
             <h2
               data-testid="about-headline"
-              className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight"
+              className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.05] tracking-tight"
             >
               A student who{" "}
               <span className="text-[color:var(--accent)]">cares about</span>{" "}
               <span className="text-[color:var(--accent)]">the details</span>
             </h2>
 
-            <div className="mt-10 pl-5 border-l-2 border-[color:var(--accent)]/70">
-              <p data-testid="about-paragraph-0" className="text-base sm:text-lg leading-relaxed text-[color:var(--ink-dim)]">
-                Final-year B.Tech Computer Science student specializing in{" "}
-                <span className="text-[color:var(--accent)] font-medium">Artificial Intelligence &amp; Machine Learning</span>,
-                passionate about leveraging technology to build{" "}
-                <span className="text-[color:var(--accent)] font-medium">intuitive, intelligent</span> full-stack applications.
+            <div className="mt-6 pl-4 border-l-2 border-[color:var(--accent)]/70">
+              <p
+                data-testid="about-paragraph-0"
+                className="text-sm sm:text-base leading-relaxed text-[color:var(--ink-dim)]"
+              >
+                Final-year B.Tech CS student specializing in{" "}
+                <span className="text-[color:var(--accent)] font-medium">
+                  Artificial Intelligence &amp; Machine Learning
+                </span>
+                , passionate about building{" "}
+                <span className="text-[color:var(--accent)] font-medium">
+                  intuitive, intelligent
+                </span>{" "}
+                full-stack applications.
               </p>
             </div>
 
-            <div className="mt-8 card-soft p-6 sm:p-7 italic" data-testid="about-quote">
-              <p className="text-base sm:text-lg leading-relaxed text-[color:var(--ink-dim)]">
-                &ldquo;Curiosity drives how I approach technology — from solving coding problems to developing{" "}
-                <span className="text-[color:var(--ink)] not-italic font-medium">intuitive, useful software</span>.
-                I enjoy transforming abstract ideas into tangible, usable solutions.&rdquo;
+            <div
+              className="mt-5 card-soft p-4 sm:p-5 italic"
+              data-testid="about-quote"
+            >
+              <p className="text-sm leading-relaxed text-[color:var(--ink-dim)]">
+                &ldquo;Curiosity drives how I approach technology — from solving coding
+                problems to developing{" "}
+                <span className="text-[color:var(--ink)] not-italic font-medium">
+                  intuitive, useful software
+                </span>
+                . I enjoy transforming abstract ideas into tangible solutions.&rdquo;
               </p>
             </div>
-
-            <p data-testid="about-paragraph-1" className="mt-8 text-base text-[color:var(--ink-dim)] leading-relaxed">
-              My journey includes developing AI-powered solutions, full-stack web applications, and analytics-driven
-              projects, while continuously exploring emerging technologies. I am always eager to learn, collaborate,
-              and contribute to impactful projects that drive innovation.
-            </p>
 
             {/* Interests */}
-            <div className="mt-12">
-              <h4 className="text-2xl font-display uppercase tracking-tight mb-5">Interests</h4>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3" data-testid="about-interests">
+            <div className="mt-6">
+              <h4 className="text-base font-mono uppercase tracking-[0.2em] text-[color:var(--ink-dim)] mb-3">
+                Interests
+              </h4>
+              <ul
+                className="grid grid-cols-2 gap-x-6 gap-y-2"
+                data-testid="about-interests"
+              >
                 {INTERESTS.map((it) => (
-                  <li key={it} className="flex items-center gap-3 text-[color:var(--ink-dim)]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[color:var(--accent)]" />
+                  <li
+                    key={it}
+                    className="flex items-center gap-3 text-sm text-[color:var(--ink-dim)]"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[color:var(--accent)] shrink-0" />
                     <span>{it}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Stats */}
-            <div className="mt-12 grid grid-cols-3 gap-3 max-w-[520px]">
-              <div className="card-soft p-5 tilt-card" data-reveal>
-                <div className="font-display text-3xl text-[color:var(--accent)]">
+            {/* Stats + Resume row */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="card-soft px-4 py-2.5 flex items-center gap-3" data-reveal>
+                <div className="font-display text-xl text-[color:var(--accent)]">
                   <Counter to={3} suffix="+" />
                 </div>
-                <div className="text-xs text-[color:var(--ink-dim)] mt-1 font-mono uppercase tracking-wider">
-                  Years coding
+                <div className="text-[11px] text-[color:var(--ink-dim)] font-mono uppercase tracking-wider">
+                  Years <br /> coding
                 </div>
               </div>
-              <div className="card-soft p-5 tilt-card" data-reveal style={{ "--reveal-delay": "120ms" }}>
-                <div className="font-display text-3xl text-[color:var(--accent)]">
+              <div
+                className="card-soft px-4 py-2.5 flex items-center gap-3"
+                data-reveal
+                style={{ "--reveal-delay": "120ms" }}
+              >
+                <div className="font-display text-xl text-[color:var(--accent)]">
                   <Counter to={10} suffix="+" />
                 </div>
-                <div className="text-xs text-[color:var(--ink-dim)] mt-1 font-mono uppercase tracking-wider">
-                  Projects shipped
+                <div className="text-[11px] text-[color:var(--ink-dim)] font-mono uppercase tracking-wider">
+                  Projects <br /> shipped
                 </div>
               </div>
-              <div className="card-soft p-5 tilt-card" data-reveal style={{ "--reveal-delay": "240ms" }}>
-                <div className="font-display text-3xl text-[color:var(--accent)]">∞</div>
-                <div className="text-xs text-[color:var(--ink-dim)] mt-1 font-mono uppercase tracking-wider">
+              <div
+                className="card-soft px-4 py-2.5 flex items-center gap-3"
+                data-reveal
+                style={{ "--reveal-delay": "240ms" }}
+              >
+                <div className="font-display text-xl text-[color:var(--accent)]">∞</div>
+                <div className="text-[11px] text-[color:var(--ink-dim)] font-mono uppercase tracking-wider">
                   Curiosity
                 </div>
               </div>
+              <a
+                href="#contact"
+                data-testid="about-resume-btn"
+                className="ml-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[color:var(--accent)]/40 text-[color:var(--ink)] text-sm hover:bg-[color:var(--accent)] hover:text-[#0a0a0c] transition-all"
+              >
+                <FileText size={14} /> Full Resume <ArrowUpRight size={14} />
+              </a>
             </div>
-
-            <a
-              href="#contact"
-              data-testid="about-resume-btn"
-              className="mt-10 inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full border border-[color:var(--accent)]/40 text-[color:var(--ink)] hover:bg-[color:var(--accent)] hover:text-[#0a0a0c] transition-all w-full sm:w-auto"
-            >
-              <FileText size={16} /> View Full Resume <ArrowUpRight size={16} />
-            </a>
           </div>
         </div>
 
-        {/* Skills */}
-        <div className="mt-32" id="skills">
+        {/* Skills section — independent */}
+        <div className="mt-28" id="skills">
           <div className="flex items-center gap-4 mb-12">
             <span className="font-mono text-sm text-[color:var(--accent)]">/stack</span>
             <span className="flex-1 h-px bg-gradient-to-r from-[color:var(--accent)]/40 to-transparent" />
           </div>
 
           <div className="grid lg:grid-cols-12 gap-8 items-end">
-            <h3 className="lg:col-span-7 font-display text-5xl sm:text-6xl uppercase leading-[0.95]" data-testid="skills-headline">
+            <h3
+              className="lg:col-span-7 font-display text-5xl sm:text-6xl uppercase leading-[0.95]"
+              data-testid="skills-headline"
+            >
               Skills & <br />
               <span className="text-[color:var(--accent)]">Technologies</span>
             </h3>
             <p className="lg:col-span-5 text-[color:var(--ink-dim)] text-base leading-relaxed max-w-[420px]">
-              A growing toolkit built through coursework, projects, internships, and continuous learning.
+              A growing toolkit built through coursework, projects, internships, and
+              continuous learning.
             </p>
           </div>
 
           <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {SKILL_GROUPS.map((group, i) => {
-              const icon = i === 0 || i === 2 ? Code2 : i === 1 ? Brain : i === 3 ? Wrench : Sparkles;
-              const Icon = icon;
+              const Icon =
+                i === 0 || i === 2 ? Code2 : i === 1 ? Brain : i === 3 ? Wrench : Sparkles;
               return (
                 <div
                   key={group.title}
@@ -199,7 +237,11 @@ export const About = () => {
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {group.items.map((s) => (
-                      <span key={s} className="pill" data-testid={`skill-${s.replace(/\s+/g, "-").toLowerCase()}`}>
+                      <span
+                        key={s}
+                        className="pill"
+                        data-testid={`skill-${s.replace(/\s+/g, "-").toLowerCase()}`}
+                      >
                         {s}
                       </span>
                     ))}
