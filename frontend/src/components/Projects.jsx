@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { ArrowUpRight, Github } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Github, Play, Pause, Volume2, VolumeX } from "lucide-react";
 import { PROJECTS } from "@/data/portfolio";
 
 export const Projects = () => {
@@ -36,43 +36,117 @@ export const Projects = () => {
 };
 
 const ProjectCard = ({ project, idx }) => {
-  const [activeImg, setActiveImg] = useState(0);
   const num = String(idx + 1).padStart(2, "0");
+  const videoRef = useRef(null);
+  const containerRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
+  const [progress, setProgress] = useState(0);
+  const [hovered, setHovered] = useState(false);
+
+  // autoplay when scrolled into view
+  useEffect(() => {
+    if (!videoRef.current) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (!videoRef.current) return;
+        if (entry.isIntersecting && entry.intersectionRatio > 0.5) {
+          videoRef.current.play().catch(() => {});
+        } else {
+          videoRef.current.pause();
+        }
+      },
+      { threshold: [0, 0.5, 1] }
+    );
+    obs.observe(videoRef.current);
+    return () => obs.disconnect();
+  }, []);
+
+  const togglePlay = () => {
+    if (!videoRef.current) return;
+    if (videoRef.current.paused) videoRef.current.play();
+    else videoRef.current.pause();
+  };
+
+  const handleProgress = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    setProgress((v.currentTime / (v.duration || 1)) * 100);
+  };
+
+  const seek = (e) => {
+    const v = videoRef.current;
+    if (!v) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const pct = (e.clientX - rect.left) / rect.width;
+    v.currentTime = pct * v.duration;
+  };
 
   return (
     <article
       data-testid={`project-${idx}`}
       className="grid lg:grid-cols-12 gap-10 lg:gap-14"
     >
-      {/* image gallery */}
+      {/* video player */}
       <div className="lg:col-span-7 order-2 lg:order-1">
-        <div className="card-soft overflow-hidden p-0">
+        <div
+          ref={containerRef}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          className="card-soft overflow-hidden p-0 group relative"
+        >
           <div className="relative aspect-[16/10] bg-[color:var(--bg-card)] overflow-hidden">
-            <img
-              src={project.images[activeImg]}
-              alt={`${project.title} screen ${activeImg + 1}`}
-              className="w-full h-full object-cover transition-opacity duration-500"
-              data-testid={`project-image-${idx}-${activeImg}`}
+            <video
+              ref={videoRef}
+              src={project.video}
+              poster={project.poster}
+              muted={muted}
+              loop
+              playsInline
+              preload="metadata"
+              onPlay={() => setPlaying(true)}
+              onPause={() => setPlaying(false)}
+              onTimeUpdate={handleProgress}
+              className="w-full h-full object-cover"
+              data-testid={`project-video-${idx}`}
             />
-            <div className="absolute top-4 left-4 font-mono text-xs text-[color:var(--ink-dim)] bg-black/40 backdrop-blur px-3 py-1.5 rounded-full border border-white/10">
-              {activeImg + 1} / {project.images.length}
+
+            {/* play overlay when paused */}
+            <button
+              onClick={togglePlay}
+              data-testid={`project-play-btn-${idx}`}
+              className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${
+                playing && !hovered ? "opacity-0 pointer-events-none" : "opacity-100"
+              }`}
+              style={{ background: "linear-gradient(180deg, transparent, rgba(0,0,0,0.5))" }}
+            >
+              <span className="w-20 h-20 rounded-full bg-[color:var(--accent)] flex items-center justify-center text-[#0a0a0c] shadow-2xl shadow-pink-500/40 transition-transform group-hover:scale-110">
+                {playing ? <Pause size={28} fill="currentColor" /> : <Play size={28} fill="currentColor" className="ml-1" />}
+              </span>
+            </button>
+
+            {/* top badge */}
+            <div className="absolute top-4 left-4 font-mono text-[10px] tracking-widest uppercase text-[color:var(--ink)] bg-black/50 backdrop-blur px-3 py-1.5 rounded-full border border-white/10">
+              ● LIVE DEMO
             </div>
-          </div>
-          <div className="p-4 flex gap-3 overflow-x-auto border-t border-white/5">
-            {project.images.map((src, i) => (
-              <button
-                key={i}
-                onClick={() => setActiveImg(i)}
-                data-testid={`project-thumb-${idx}-${i}`}
-                className={`relative shrink-0 w-24 h-16 rounded-md overflow-hidden border transition-all ${
-                  activeImg === i
-                    ? "border-[color:var(--accent)]"
-                    : "border-white/5 opacity-60 hover:opacity-100"
-                }`}
-              >
-                <img src={src} alt="" className="w-full h-full object-cover" />
-              </button>
-            ))}
+            <button
+              onClick={() => setMuted((m) => !m)}
+              data-testid={`project-mute-btn-${idx}`}
+              className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur border border-white/10 flex items-center justify-center hover:bg-black/70 transition"
+            >
+              {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+            </button>
+
+            {/* progress bar */}
+            <div
+              onClick={seek}
+              className="absolute bottom-0 left-0 right-0 h-1.5 bg-white/10 cursor-pointer"
+            >
+              <div
+                className="h-full bg-[color:var(--accent)] transition-[width] duration-150"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
           </div>
         </div>
       </div>

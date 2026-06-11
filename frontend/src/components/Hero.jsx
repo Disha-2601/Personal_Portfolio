@@ -1,5 +1,6 @@
 import { ArrowDownRight, Github, Linkedin, Mail } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
+import { Magnetic } from "@/components/Interactive";
 
 export const Hero = () => {
   const scrollTo = (id) => {
@@ -41,20 +42,24 @@ export const Hero = () => {
             </p>
 
             <div className="reveal reveal-d3 mt-10 flex flex-wrap items-center gap-4">
-              <button
-                data-testid="hero-cta-work"
-                onClick={() => scrollTo("work")}
-                className="btn-solid"
-              >
-                See selected work <ArrowDownRight size={18} />
-              </button>
-              <button
-                data-testid="hero-cta-contact"
-                onClick={() => scrollTo("contact")}
-                className="btn-ghost"
-              >
-                Get in touch
-              </button>
+              <Magnetic strength={0.3}>
+                <button
+                  data-testid="hero-cta-work"
+                  onClick={() => scrollTo("work")}
+                  className="btn-solid"
+                >
+                  See selected work <ArrowDownRight size={18} />
+                </button>
+              </Magnetic>
+              <Magnetic strength={0.25}>
+                <button
+                  data-testid="hero-cta-contact"
+                  onClick={() => scrollTo("contact")}
+                  className="btn-ghost"
+                >
+                  Get in touch
+                </button>
+              </Magnetic>
             </div>
           </div>
 

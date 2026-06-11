@@ -1,4 +1,5 @@
 import { PROFILE, ABOUT_PARAGRAPHS, SKILL_GROUPS } from "@/data/portfolio";
+import { Counter } from "@/components/Interactive";
 
 export const About = () => {
   return (
@@ -55,19 +56,23 @@ export const About = () => {
             </div>
 
             <div className="mt-12 grid grid-cols-3 gap-4 max-w-[520px]">
-              <div className="card-soft p-5">
-                <div className="font-display text-3xl text-[color:var(--accent)]">3+</div>
+              <div className="card-soft p-5 tilt-card" data-reveal>
+                <div className="font-display text-3xl text-[color:var(--accent)]">
+                  <Counter to={3} suffix="+" />
+                </div>
                 <div className="text-xs text-[color:var(--ink-dim)] mt-1 font-mono uppercase tracking-wider">
                   Years coding
                 </div>
               </div>
-              <div className="card-soft p-5">
-                <div className="font-display text-3xl text-[color:var(--accent)]">10+</div>
+              <div className="card-soft p-5 tilt-card" data-reveal style={{ "--reveal-delay": "120ms" }}>
+                <div className="font-display text-3xl text-[color:var(--accent)]">
+                  <Counter to={10} suffix="+" />
+                </div>
                 <div className="text-xs text-[color:var(--ink-dim)] mt-1 font-mono uppercase tracking-wider">
                   Projects shipped
                 </div>
               </div>
-              <div className="card-soft p-5">
+              <div className="card-soft p-5 tilt-card" data-reveal style={{ "--reveal-delay": "240ms" }}>
                 <div className="font-display text-3xl text-[color:var(--accent)]">∞</div>
                 <div className="text-xs text-[color:var(--ink-dim)] mt-1 font-mono uppercase tracking-wider">
                   Curiosity
@@ -98,7 +103,9 @@ export const About = () => {
               <div
                 key={group.title}
                 data-testid={`skill-group-${i}`}
-                className="card-soft p-7"
+                data-reveal
+                style={{ "--reveal-delay": `${i * 80}ms` }}
+                className="card-soft p-7 tilt-card"
               >
                 <div className="flex items-center justify-between mb-5">
                   <h4 className="text-lg font-semibold">{group.title}</h4>

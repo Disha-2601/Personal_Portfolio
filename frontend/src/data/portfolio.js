@@ -73,12 +73,8 @@ export const PROJECTS = [
       "An AI-powered mock interview platform that conducts intelligent voice-driven interview sessions, evaluates responses in real time, and produces a detailed analytics dashboard with feedback to improve candidate performance.",
     stack: ["React", "Node.js", "MongoDB", "Firebase", "OpenRouter AI"],
     tags: ["AI", "Interview Preparation", "Full Stack", "Product Development"],
-    images: [
-      "https://customer-assets.emergentagent.com/job_168056df-f2c8-49bb-8c42-dbfac2a4d680/artifacts/65udyug4_Screenshot%202026-06-12%20at%2012.02.19%E2%80%AFAM.png",
-      "https://customer-assets.emergentagent.com/job_168056df-f2c8-49bb-8c42-dbfac2a4d680/artifacts/wi4pnk52_Screenshot%202026-06-12%20at%2012.02.24%E2%80%AFAM.png",
-      "https://customer-assets.emergentagent.com/job_168056df-f2c8-49bb-8c42-dbfac2a4d680/artifacts/bpqqae4b_Screenshot%202026-06-12%20at%2012.02.27%E2%80%AFAM.png",
-      "https://customer-assets.emergentagent.com/job_168056df-f2c8-49bb-8c42-dbfac2a4d680/artifacts/6nblarjs_Screenshot%202026-06-12%20at%2012.02.30%E2%80%AFAM.png",
-    ],
+    video: "https://customer-assets.emergentagent.com/job_ml-solutions-hub-1/artifacts/8w77try6_HireIq%20Video.mp4",
+    poster: "https://customer-assets.emergentagent.com/job_168056df-f2c8-49bb-8c42-dbfac2a4d680/artifacts/65udyug4_Screenshot%202026-06-12%20at%2012.02.19%E2%80%AFAM.png",
     link: "#",
   },
 ];
