@@ -1,6 +1,34 @@
+import { useEffect, useState } from "react";
 import { ArrowRight, Github, Linkedin, Mail, Quote, Code2 } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { Magnetic } from "@/components/Interactive";
+
+const TYPE_TEXT = "Building intelligent solutions.";
+
+const Typewriter = ({ text, speed = 70, startDelay = 600 }) => {
+  const [out, setOut] = useState("");
+  useEffect(() => {
+    let i = 0;
+    let timer;
+    const start = setTimeout(() => {
+      timer = setInterval(() => {
+        i += 1;
+        setOut(text.slice(0, i));
+        if (i >= text.length) clearInterval(timer);
+      }, speed);
+    }, startDelay);
+    return () => {
+      clearTimeout(start);
+      clearInterval(timer);
+    };
+  }, [text, speed, startDelay]);
+  return (
+    <span data-testid="hero-typewriter">
+      {out}
+      <span className="caret" />
+    </span>
+  );
+};
 
 export const Hero = () => {
   const scrollTo = (id) => {
@@ -14,13 +42,11 @@ export const Hero = () => {
       data-testid="hero-section"
       className="relative pt-32 pb-24 px-6 sm:px-10 overflow-hidden"
     >
-      {/* animated grid */}
       <div aria-hidden className="grid-bg" />
-      {/* glow blobs */}
       <div className="glow" style={{ width: 520, height: 520, background: "rgba(255,77,141,0.16)", top: -160, right: -140 }} />
       <div className="glow" style={{ width: 360, height: 360, background: "rgba(180,80,255,0.07)", bottom: -120, left: -80 }} />
 
-      {/* decorative floating code glyphs */}
+      {/* floating glyphs */}
       <div aria-hidden className="absolute inset-0 pointer-events-none z-[1] overflow-hidden">
         <span className="floating-glyph" style={{ top: "30%", left: "8%", fontSize: "8rem", animationDelay: "0s" }}>{"{ }"}</span>
         <span className="floating-glyph" style={{ top: "55%", left: "44%", fontSize: "9rem", animationDelay: "-3s" }}>&lt;/&gt;</span>
@@ -32,9 +58,9 @@ export const Hero = () => {
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           {/* LEFT */}
           <div className="lg:col-span-8">
-            {/* code line */}
+            {/* code line — slightly larger */}
             <div
-              className="reveal font-mono text-sm sm:text-base mb-8 sm:mb-10"
+              className="reveal font-mono text-base sm:text-lg lg:text-xl mb-7"
               data-testid="hero-code-line"
             >
               <span className="text-[color:var(--accent)]">const</span>{" "}
@@ -44,30 +70,31 @@ export const Hero = () => {
               <span className="text-[color:var(--ink-mute)]">;</span>
             </div>
 
+            {/* Title — smaller, single line */}
             <h1
               data-testid="hero-headline"
-              className="reveal reveal-d1 font-display text-[clamp(2.6rem,7.5vw,7.2rem)] leading-[0.95] uppercase tracking-tight"
+              className="reveal reveal-d1 font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.95] uppercase tracking-tight whitespace-nowrap"
             >
               AI / ML Student
             </h1>
 
+            {/* Typewriter sub-headline — single line, smaller */}
             <h2
               data-testid="hero-subheadline"
-              className="reveal reveal-d2 mt-2 font-display text-[clamp(2.2rem,6vw,5.5rem)] leading-[1] tracking-tight"
-              style={{ color: "rgba(245,243,239,0.45)" }}
+              className="reveal reveal-d2 mt-3 font-display text-3xl sm:text-4xl lg:text-5xl leading-[1] tracking-tight whitespace-nowrap"
+              style={{ color: "rgba(245,243,239,0.55)" }}
             >
-              Building <span className="text-[color:var(--ink)]">intelligent solutions</span>.
-              <span className="caret" />
+              <Typewriter text={TYPE_TEXT} />
             </h2>
 
             <p
               data-testid="hero-tagline"
-              className="reveal reveal-d3 mt-10 max-w-[620px] text-base sm:text-lg text-[color:var(--ink-dim)] leading-relaxed"
+              className="reveal reveal-d3 mt-9 max-w-[620px] text-base sm:text-lg text-[color:var(--ink-dim)] leading-relaxed"
             >
               {PROFILE.heroLine}
             </p>
 
-            <div className="reveal reveal-d4 mt-10 flex flex-wrap items-center gap-4">
+            <div className="reveal reveal-d4 mt-9 flex flex-wrap items-center gap-4">
               <Magnetic strength={0.3}>
                 <button
                   data-testid="hero-cta-work"
@@ -91,7 +118,6 @@ export const Hero = () => {
               </span>
             </div>
 
-            {/* socials inline */}
             <div className="reveal reveal-d5 mt-12 flex flex-wrap items-center gap-6 text-sm">
               <a
                 data-testid="hero-email"
@@ -121,28 +147,22 @@ export const Hero = () => {
             </div>
           </div>
 
-          {/* RIGHT - sticky note quote */}
+          {/* RIGHT - sticky note */}
           <div className="lg:col-span-4 reveal reveal-d3 flex justify-center lg:justify-end">
             <div className="relative">
               <div className="sticky-note rotate-[3deg] hover:rotate-[1deg] transition-transform duration-300">
                 <Quote size={22} className="text-[#0a0a0c] mb-3" />
-                <p className="font-display text-3xl leading-tight uppercase text-[#0a0a0c]">
-                  Curiosity in.
-                </p>
-                <p className="font-display text-3xl leading-tight uppercase text-[#0a0a0c]">
-                  Products out.
-                </p>
+                <p className="font-display text-3xl leading-tight uppercase text-[#0a0a0c]">Curiosity in.</p>
+                <p className="font-display text-3xl leading-tight uppercase text-[#0a0a0c]">Products out.</p>
                 <div className="mt-6 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-[#0a0a0c]/70">
                   <span className="w-6 h-px bg-[#0a0a0c]/70" /> Coding Mantra
                 </div>
-                {/* corner dots */}
                 <div className="absolute -right-9 top-10 flex flex-col gap-2.5">
                   <span className="w-3 h-3 rounded-full bg-[color:var(--accent)]" />
                   <span className="w-3 h-3 rounded-full bg-white/20" />
                   <span className="w-3 h-3 rounded-full bg-white/10" />
                 </div>
               </div>
-              {/* small code badge */}
               <div className="absolute -left-6 -top-6 w-12 h-12 rounded-xl bg-[color:var(--bg-card)] border border-white/10 flex items-center justify-center rotate-[-12deg] shadow-xl">
                 <Code2 size={20} className="text-[color:var(--accent)]" />
               </div>
@@ -150,7 +170,7 @@ export const Hero = () => {
           </div>
         </div>
 
-        {/* marquee strip */}
+        {/* marquee */}
         <div className="reveal reveal-d5 mt-20 border-t border-b border-white/5 py-5 overflow-hidden">
           <div className="marquee-track">
             {[...Array(2)].flatMap((_, i) =>

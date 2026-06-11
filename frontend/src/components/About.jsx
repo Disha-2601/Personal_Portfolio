@@ -1,5 +1,5 @@
 import { ArrowUpRight, FileText } from "lucide-react";
-import { PROFILE, ABOUT_PARAGRAPHS, SKILL_GROUPS } from "@/data/portfolio";
+import { PROFILE, SKILL_GROUPS } from "@/data/portfolio";
 import { Counter } from "@/components/Interactive";
 
 const INTERESTS = [
@@ -29,10 +29,23 @@ export const About = () => {
       />
 
       <div className="relative max-w-[1320px] mx-auto z-10">
-        {/* tag header */}
-        <div className="flex items-center gap-4 mb-8">
-          <span className="font-mono text-sm text-[color:var(--accent)]">/about</span>
-          <span className="flex-1 h-px bg-gradient-to-r from-[color:var(--accent)]/40 to-transparent" />
+        {/* big heading row matching Skills section style */}
+        <div className="section-tag mb-8">
+          <span className="eyebrow">About Me</span>
+        </div>
+
+        <div className="grid lg:grid-cols-12 gap-8 items-end mb-14">
+          <h2
+            className="lg:col-span-7 font-display text-5xl sm:text-6xl uppercase leading-[0.95]"
+            data-testid="about-headline"
+          >
+            About <br />
+            <span className="text-[color:var(--accent)]">Me</span>
+          </h2>
+          <p className="lg:col-span-5 text-[color:var(--ink-dim)] text-base leading-relaxed max-w-[440px]">
+            Builder at heart — exploring AI, software and product design to ship work that
+            feels effortless to use.
+          </p>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -93,13 +106,50 @@ export const About = () => {
               </p>
             </div>
 
-            {/* About paragraphs (restored from earlier) */}
-            <div className="mt-6 space-y-4 text-[color:var(--ink-dim)] text-sm sm:text-base leading-relaxed">
-              {ABOUT_PARAGRAPHS.map((p, i) => (
-                <p key={i} data-testid={`about-paragraph-${i}`}>
-                  {p}
-                </p>
-              ))}
+            {/* About content — highlighted, attractive */}
+            <div
+              className="mt-6 space-y-4 text-[color:var(--ink-dim)] text-sm sm:text-base leading-relaxed"
+              data-testid="about-content"
+            >
+              <p data-testid="about-paragraph-0">
+                I&apos;m a{" "}
+                <span className="text-[color:var(--ink)] font-semibold">B.Tech CS student</span>{" "}
+                specializing in{" "}
+                <span className="text-[color:var(--accent)] font-semibold">
+                  Artificial Intelligence &amp; Machine Learning
+                </span>
+                , passionate about leveraging technology to solve real-world problems.
+                With a strong foundation in{" "}
+                <span className="text-[color:var(--accent)] font-semibold">AI</span>,{" "}
+                <span className="text-[color:var(--accent)] font-semibold">software development</span>{" "}
+                and{" "}
+                <span className="text-[color:var(--accent)] font-semibold">
+                  data-driven decision-making
+                </span>
+                , I enjoy building innovative applications that deliver meaningful user
+                experiences.
+              </p>
+              <p data-testid="about-paragraph-1">
+                My journey includes developing{" "}
+                <span className="text-[color:var(--accent)] font-semibold">AI-powered solutions</span>
+                ,{" "}
+                <span className="text-[color:var(--accent)] font-semibold">full-stack web apps</span>{" "}
+                and{" "}
+                <span className="text-[color:var(--accent)] font-semibold">analytics projects</span>
+                , while continuously exploring emerging technologies. Beyond coding, I&apos;m
+                interested in{" "}
+                <span className="text-[color:var(--ink)] font-semibold">product thinking</span>,{" "}
+                <span className="text-[color:var(--ink)] font-semibold">problem-solving</span> and
+                creating solutions that bridge technology and user needs.
+              </p>
+              <p data-testid="about-paragraph-2">
+                I&apos;m always eager to{" "}
+                <span className="text-[color:var(--accent)] font-semibold">learn</span>,{" "}
+                <span className="text-[color:var(--accent)] font-semibold">collaborate</span> and
+                contribute to{" "}
+                <span className="text-[color:var(--accent)] font-semibold">impactful projects</span>{" "}
+                that drive innovation and make a difference.
+              </p>
             </div>
 
             {/* Interests */}
